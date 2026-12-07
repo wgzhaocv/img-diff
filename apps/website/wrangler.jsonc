@@ -6,7 +6,10 @@
   "compatibility_date": "2026-07-01",
   // カスタムドメイン。前端も CLI インストーラ(/install.ps1)も同じ imgdiff.wgzhao.me で配信する。
   // wgzhao.me は同じ CF アカウントの zone である必要がある。
-  "routes": [{ "pattern": "imgdiff.wgzhao.me", "custom_domain": true }],
+  // Route (not Custom Domain) so the zone's Universal SSL cert (Let's Encrypt, P-384 chain) is served;
+  // a Custom Domain gets its own Google WE1 (P-256) cert, distrusted by Chrome from 2027-03-15.
+  // DNS: proxied AAAA 100:: record, managed outside wrangler.
+  "routes": [{ "pattern": "imgdiff.wgzhao.me/*", "zone_name": "wgzhao.me" }],
   "assets": {
     // vp build（Vite）の出力先。public/* もここへコピーされる（_headers 含む）。
     "directory": "./dist",
